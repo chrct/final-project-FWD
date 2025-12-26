@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicBridge - Connecting Citizens & Politicians</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+</head>
+
+
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-box">
+
+    <h2>CivicBridge Login</h2>
+    <p>Connecting Citizens & Politicians</p>
+
+    <input type="text" id="loginName" placeholder="Full Name" oninput="validateLogin()">
+    <input type="email" id="loginEmail" placeholder="Email Address" oninput="validateLogin()">
+
+    <div class="role-group">
+      <strong>Login As:</strong><br><br>
+      <label><input type="radio" name="role" checked> Citizen</label>
+      <label><input type="radio" name="role"> Representative</label>
+    </div>
+
+    <div class="login-options">
+      <label><input type="checkbox"> Remember me</label>
+      <label>
+        <input type="checkbox" id="loginTerms" onchange="validateLogin()">
+        I agree to Terms & Conditions
+      </label>
+    </div>
+
+    <button id="loginBtn" class="btn" onclick="loginUser()" disabled>
+      Continue
+    </button>
+
+  </div>
+</div>
+
+<!-- WELCOME PAGE -->
+<div id="welcomePage" style="
+  display:none;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+">
+
+  <h1 style="font-size:3rem;margin-bottom:15px;">
+    Welcome to CivicBridge
+  </h1>
+
+  <p style="font-size:1.4rem;margin-bottom:30px;">
+    Connecting Citizens & Politicians
+  </p>
+
+  <button class="btn" onclick="goToApp()">Go</button>
+
+</div>
+
+
+<!-- APP -->
+<div id="appWrapper" style="display:none;">
+
+<header>CivicBridge - Connecting Citizens & Politicians</header>
+
+<nav>
+  <a href="#" class="nav-link active" data-section="home">Home</a>
+  <a href="#" class="nav-link" data-section="representatives">Representatives</a>
+  <a href="#" class="nav-link" data-section="suggestions">Suggestions</a>
+  <a href="#" class="nav-link" data-section="feedback">Feedback</a>
+  <a href="#" class="nav-link" data-section="about">About</a>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h1>Bring conversations back to civics.</h1>
+  <p>
+    A small, human-centered portal where citizens can raise ideas,
+    track replies, and send feedback to elected representatives —
+    with clear visibility and gentle animation to feel approachable.
+  </p>
+
+  <div class="button-group">
+    <button class="btn" onclick="showSection('suggestions')">Share a Suggestion</button>
+    <button class="btn" onclick="showSection('representatives')">Meet Representatives</button>
+  </div>
+
+  <p style="font-size:0.9rem;color:#64748b;">
+    Tip: Use the feedback button to open the quick-feedback box from anywhere.
+  </p>
+
+  <div class="stats">
+    <div class="stat-box">
+      <h2 id="stat1">0</h2>
+      <p>Active Citizens</p>
+    </div>
+    <div class="stat-box">
+      <h2 id="stat2">0</h2>
+      <p>Suggestions Posted</p>
+    </div>
+    <div class="stat-box">
+      <h2 id="stat3">0</h2>
+      <p>Issues Resolved</p>
+    </div>
+  </div>
+</section>
+
+<!-- REPRESENTATIVES -->
+<section id="representatives">
+  <h2>Representatives</h2>
+  <p>
+    Explore elected representatives across local, state, and national levels.
+    Each profile highlights responsibilities, public priorities, and ongoing initiatives.
+  </p>
+
+  <h3>What you can do here</h3>
+  <ul style="margin-left:18px;color:#475569;line-height:1.7;">
+    <li>View representative profiles and constituencies</li>
+    <li>Understand their policy focus areas</li>
+    <li>Track responses to public issues</li>
+    <li>Stay updated on civic initiatives</li>
+  </ul>
+
+  <p>
+    Transparency builds trust by keeping citizens informed
+    about leadership engagement and accountability.
+  </p>
+  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+  <ol class="carousel-indicators">
+    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+  </ol>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img class="d-block w-100" src="https://images.hindustantimes.com/img/2023/01/16/1600x900/PTI01-16-2023-000215B-0_1673874962691_1673874962691_1673874989362_1673874989362.jpg" alt="First slide">
+    </div>
+    <div class="carousel-item">
+      <img class="d-block w-100" src="https://c8.alamy.com/comp/2M0B6WW/neu-delhi-india-05th-dec-2022-subrahmanyam-jaishankar-foreign-minister-of-india-gives-a-joint-press-conference-with-german-foreign-minister-baerbock-following-a-joint-meeting-during-a-two-day-visit-the-minister-holds-political-talks-in-india-and-meets-with-representatives-of-civil-society-credit-carsten-koalldpaalamy-live-news-2M0B6WW.jpg" alt="Second slide">
+    </div>
+    <div class="carousel-item">
+      <img class="d-block w-100" src="https://assets.telegraphindia.com/telegraph/2025/Mar/1741697291_yogi-adityanath.jpg" alt="Third slide">
+    </div>
+  </div>
+  <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+</section>
+
+<!-- SUGGESTIONS -->
+<section id="suggestions">
+  <h2>Suggestions</h2>
+  <p>
+    This is a shared civic space where citizens can raise ideas,
+    highlight local challenges, and propose improvements.
+  </p>
+
+  <h3>How suggestions work</h3>
+  <ul style="margin-left:18px;color:#475569;line-height:1.7;">
+    <li>Post ideas related to infrastructure, education, health, or safety</li>
+    <li>Support suggestions shared by other citizens</li>
+    <li>Help representatives understand real community needs</li>
+  </ul>
+
+  <p>
+    Collective participation transforms individual ideas
+    into meaningful public action.
+  </p>
+  <div class="embed-responsive embed-responsive-16by9">
+  <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/kcW4ABcY3zI" allowfullscreen></iframe>
+</div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2>Feedback</h2>
+  <p>
+    Share your feedback directly with elected representatives.
+    Select the areas you want to comment on.
+  </p>
+
+  <h3>Feedback Areas</h3>
+
+  <label><input type="checkbox" class="fb"> Infrastructure & Roads</label><br><br>
+  <label><input type="checkbox" class="fb"> Education & Schools</label><br><br>
+  <label><input type="checkbox" class="fb"> Healthcare Services</label><br><br>
+  <label><input type="checkbox" class="fb"> Public Safety</label><br><br>
+
+  <button class="btn" onclick="saveFeedback()">Submit Feedback</button>
+</section>
+
+<!-- ABOUT -->
+<!-- ABOUT -->
+<section id="about">
+  <h2>About CivicBridge</h2>
+  <p>
+    CivicBridge is a digital civic engagement initiative designed
+    to strengthen democratic participation through technology.
+  </p>
+
+  <h3>Our mission</h3>
+  <p>
+    To create a transparent and inclusive space
+    where citizens and representatives collaborate constructively.
+  </p>
+
+  <h3>Why CivicBridge?</h3>
+  <ul style="margin-left:18px;color:#475569;line-height:1.7;">
+    <li>Encourages open civic dialogue</li>
+    <li>Promotes accountability and visibility</li>
+    <li>Empowers citizens through participation</li>
+  </ul>
+
+  <p>
+    CivicBridge believes informed citizens are the foundation
+    of a stronger democracy.
+  </p>
+
+  <!-- CONTACT SECTION -->
+  <hr style="margin:30px 0;border:none;height:1px;background:#e2e8f0;">
+
+  <h3>Contact Us</h3>
+  <p>
+    Have questions, suggestions, or need support?
+    Reach out to the CivicBridge team anytime.
+  </p>
+
+  <div style="line-height:1.9;color:#475569;">
+    <p>📞 <strong>Phone:</strong> +91 98765 43210</p>
+    <p>📧 <strong>Email:</strong> support@civicbridge.in</p>
+    <p>🌐 <strong>Website:</strong> www.civicbridge.in</p>
+    <p>📍 <strong>Address:</strong> CivicBridge HQ, Hyderabad, Telangana, India</p>
+    <p>⏰ <strong>Support Hours:</strong> Monday – Friday, 9:00 AM – 6:00 PM</p>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2025 CivicBridge | All Rights Reserved</footer>
+
+
+</div>
+</body>
+</html>
